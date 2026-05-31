@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f3f5f4;
+  color: #17201c;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d9dfdc;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 8px;
+  color: #326a5c;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  max-width: 720px;
+  margin: 0;
+  color: #101815;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 0.98;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #b7c4bd;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2f574d;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.search-form,
+.answer-section,
+.papers-section,
+.context-section,
+.loader-container,
+.error-box {
+  border: 1px solid #d9dfdc;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(23, 32, 28, 0.06);
+}
+
+.search-form {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group span {
+  color: #2a3833;
+  font-weight: 800;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #c7d0cc;
+  border-radius: 8px;
+  background: #fbfcfb;
+  color: #17201c;
+  outline: none;
+  padding: 13px 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2b7a66;
+  box-shadow: 0 0 0 3px rgba(43, 122, 102, 0.16);
+}
+
+.search-form button {
+  margin-top: 18px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: #215d51;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0 20px;
+}
+
+.search-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.loader-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+}
+
+.loader {
+  width: 34px;
+  height: 34px;
+  border: 4px solid #cbd5d0;
+  border-top-color: #215d51;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loader-container p,
+.answer-section p:last-child {
+  margin: 0;
+}
+
+.error-box {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border-color: #e6b7b7;
+  background: #fff3f1;
+  color: #9d2f26;
+}
+
+.results-container {
+  display: grid;
+  gap: 20px;
+}
+
+.answer-section,
+.papers-section,
+.context-section {
+  padding: 22px;
+}
+
+.answer-section p:last-child {
+  color: #1b2722;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.section-heading span {
+  color: #64706b;
+  font-size: 0.92rem;
+}
+
+.paper-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.paper-card {
+  min-height: 220px;
+  border: 1px solid #dbe2df;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fbfcfb;
+}
+
+.paper-card h2 {
+  margin: 0 0 14px;
+  color: #13241f;
+  font-size: 1.04rem;
+  line-height: 1.35;
+}
+
+.paper-card dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.paper-card dt {
+  color: #68756f;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.paper-card dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  color: #263631;
+}
+
+.context-box {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #dbe2df;
+  border-radius: 8px;
+  background: #f7f8f8;
+  color: #263631;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 24px, 1120px);
+    padding-top: 20px;
+  }
+
+  .header,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+}

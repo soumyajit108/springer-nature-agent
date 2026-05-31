@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+
+  backend:
+    build: ./backend
+    container_name: springer_backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: springer_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
